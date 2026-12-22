@@ -67,7 +67,7 @@ A feature `auth-jwt` está incluída como exemplo completo — autenticação JW
 ## Instalação
 
 ```bash
-git clone https://github.com/fiorentinjoao/cdd
+git clone https://github.com/joaofiorentin1/cdd
 cd cdd
 uv sync
 
