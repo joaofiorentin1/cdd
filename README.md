@@ -1,76 +1,76 @@
 # CDD — Compression Driven Development
 
-> Write code. Keep the reasoning.
+> Escreva código. Guarde o raciocínio.
 
-CDD is a 4-stage development workflow powered by Claude that automatically generates a navigable knowledge tree alongside every feature you build.
+CDD é um fluxo de desenvolvimento em 4 etapas, com o Claude, que gera automaticamente uma árvore de conhecimento navegável junto com cada feature que você constrói.
 
-## The problem
+## O problema
 
-You finish a feature. The reasoning behind every decision lives in a chat that's gone, or in your head. Three months later — you remember nothing.
+Você termina uma feature. O raciocínio por trás de cada decisão ficou em um chat que já se foi, ou na sua cabeça. Três meses depois — você não lembra de nada.
 
-## The solution
+## A solução
 
-CDD compresses the *why* behind your code into a hierarchical `understanding.json` file, navigable via an interactive TUI.
+O CDD comprime o *porquê* do seu código em um arquivo hierárquico `understanding.json`, navegável por uma TUI interativa.
 
 ```
 project/
 ├── .cdd/
-│   ├── context.md              ← project context (generated once by /cdd-init)
+│   ├── context.md              ← contexto do projeto (gerado uma vez por /cdd-init)
 │   └── <feature-name>/
-│       ├── spec.md             ← what the feature does
-│       ├── plan.md             ← how to build it
-│       └── understanding.json  ← navigable knowledge tree
+│       ├── spec.md             ← o que a feature faz
+│       ├── plan.md             ← como construí-la
+│       └── understanding.json  ← árvore de conhecimento navegável
 ```
 
-## The 4 stages
+## As 4 etapas
 
-| # | Stage | Output |
+| # | Etapa | Saída |
 |---|-------|--------|
-| 1 | **Spec** | What the feature does — no code yet |
-| 2 | **Plan** | Files, functions, technical decisions |
-| 3 | **Build** | Actual implementation |
-| 4 | **Compress** | Knowledge tree, navigable in the TUI |
+| 1 | **Spec** | O que a feature faz — ainda sem código |
+| 2 | **Plan** | Arquivos, funções, decisões técnicas |
+| 3 | **Build** | Implementação de fato |
+| 4 | **Compress** | Árvore de conhecimento, navegável na TUI |
 
-## Claude Code skills
+## Skills do Claude Code
 
-Add the skills from `.claude/commands/` to your project and use:
+Adicione as skills de `.claude/commands/` ao seu projeto e use:
 
-| Command | Description |
+| Comando | Descrição |
 |---------|-------------|
-| `/cdd-init` | Map the codebase once, save context to `.cdd/context.md` |
-| `/cdd <feature>` | Run the full spec → plan → build → compress flow |
-| `/cdd fix <feature>` | Quick modification to an existing feature |
-| `/cdd-view <feature>` | Open the TUI to navigate `understanding.json` |
+| `/cdd-init` | Mapeia o codebase uma vez e salva o contexto em `.cdd/context.md` |
+| `/cdd <feature>` | Executa o fluxo completo spec → plan → build → compress |
+| `/cdd fix <feature>` | Modificação rápida em uma feature existente |
+| `/cdd-view <feature>` | Abre a TUI para navegar no `understanding.json` |
 
-## TUI — Interactive viewer
+## TUI — visualizador interativo
 
 ```bash
-# Install dependencies
+# Instala as dependências
 uv sync
 
-# Navigate a feature
+# Navega em uma feature
 uv run cdd.py <feature-name>
 ```
 
-**Controls:** `↑↓` navigate · `Enter` expand/collapse · `u` mark understood · `r` unmark · `q` quit
+**Controles:** `↑↓` navegar · `Enter` expandir/recolher · `u` marcar como entendido · `r` desmarcar · `q` sair
 
-## Example
+## Exemplo
 
-The `auth-jwt` feature is included as a complete example — JWT authentication with access + refresh tokens, built with CDD from scratch.
+A feature `auth-jwt` está incluída como exemplo completo — autenticação JWT com access + refresh tokens, construída do zero com CDD.
 
-## Requirements
+## Requisitos
 
 - Python 3.12+
 - [uv](https://github.com/astral-sh/uv)
 - [Claude Code](https://claude.ai/code)
 
-## Install
+## Instalação
 
 ```bash
 git clone https://github.com/fiorentinjoao/cdd
 cd cdd
 uv sync
 
-# Copy skills to your project
+# Copie as skills para o seu projeto
 cp .claude/commands/cdd*.md /path/to/your/project/.claude/commands/
 ```
